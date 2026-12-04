@@ -2,15 +2,28 @@
 
 
 {% block title %}
-    Dodaj książkę — Biblioteka
-{% endblock %}
 
+    {% if book %}
+        Edytuj {{ book.title }}
+    {% else %}
+        Dodaj książkę
+    {% endif %}
+
+    — Biblioteka
+
+{% endblock %}
 
 {% block content %}
 
     <section>
 
-        <h2>Dodaj książkę</h2>
+        <h2>
+            {% if book %}
+            Edytuj książkę
+            {% else %}
+            Dodaj książkę
+            {% endif %}
+        </h2>
 
         <form method="post">
             {% csrf_token %}

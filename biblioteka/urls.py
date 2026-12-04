@@ -57,4 +57,27 @@ urlpatterns = [
         views.about,
         name="about",
     ),
+    
+    path(
+    "books/<int:book_id>/edit/",
+    views.book_edit,
+    name="book_edit",
+    ),
+    
+    path(
+    "books/<int:book_id>/delete/",
+    views.book_delete,
+    name="book_delete",
+    ),
+
+    path(
+    "authors/<int:author_id>/edit/",
+    views.author_edit,
+    name="author_edit",
+    ),
+    path(
+    "authors/<int:author_id>/delete/",
+    views.author_delete,
+    name="author_delete",
+    ),
 ]
