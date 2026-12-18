@@ -50,12 +50,14 @@
             {% endfor %}
 
         </div>
-                    <a
+            {% if perms.biblioteka.change_author %}
+            <a
                 class="button-link"
                 href="{% url 'author_edit' author.id %}"
             >
                 Edytuj
             </a>
+            {% endif %}
 
             <a
                 class="button-link"
@@ -64,12 +66,14 @@
                 Dodaj książkę
             </a>
 
+            {% if perms.biblioteka.delete_author and perms.biblioteka.delete_book %}
             <a
                 class="button-link danger-link"
                 href="{% url 'author_delete' author.id %}"
             >
                 Usuń
             </a>
+            {% endif %}
             
         <p>
             <a

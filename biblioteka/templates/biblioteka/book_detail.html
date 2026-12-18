@@ -56,22 +56,25 @@
         {% endif %}
 
         <p>
+            
+            {% if perms.biblioteka.change_book %}
             <a
             class="button-link"
-            href="{% url 'book_edit' book.id %}"
-            >
-            Edytuj
+            href="{% url 'book_edit' book.id %}">
+                Edytuj
             </a>
-            <a 
-            class="button-link danger-link"
-            href="{% url 'book_delete' book.id %}"
-            >
-            Usuń
-            </a>
+            {% endif %}
+
+            {% if perms.biblioteka.delete_book %}
             <a
-                class="button-link"
-                href="{% url 'book_list' %}"
-            >
+            class="button-link danger-link"        
+            href="{% url 'book_delete' book.id %}">
+                Usuń    
+            </a>
+            {% endif %}
+            <a
+            class="button-link"
+            href="{% url 'book_list' %}">
                 Powrót do listy
             </a>
         </p>

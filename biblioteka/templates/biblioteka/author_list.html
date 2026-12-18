@@ -10,6 +10,7 @@
 
     <section>
         <h2>Autorzy</h2>
+        {% if perms.biblioteka.add_author %}
         <a            
         class="button-link"            
         href="{% url 'author_add' %}"            
@@ -17,6 +18,7 @@
         >
         Dodaj authora
         </a>
+        {% endif %}
         <div class="author-list">
 
             {% for author in authors %}
